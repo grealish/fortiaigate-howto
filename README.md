@@ -14,11 +14,12 @@ and logs the traffic.
 
 | Variant | Status | Good for | GPU inspection |
 |---|---|---|---|
-| [Docker Desktop](deployments/docker-desktop/README.md) | **Working** (8.0.2 build 0055, Windows 11) | Evaluation, demos, learning the UI | No, CPU-only |
+| [Docker Compose](deployments/docker-compose/README.md) | **Working** (8.0.2 build 0055) | The quickest start: one file and `docker compose up` | No, CPU-only |
+| [Docker Desktop with Fortinet's CLI](deployments/docker-desktop/README.md) | **Working** (8.0.2 build 0055, Windows 11) | Staying on Fortinet's own tooling for upgrades and backups | No, CPU-only |
 | [AWS ECS](deployments/aws-ecs/README.md) | Design only | Teams on AWS who don't run Kubernetes | Planned, on EC2 GPU instances |
 | [AWS EKS](deployments/aws-eks/README.md) | Design only | Production; closest to Fortinet's Helm chart | Planned, on GPU nodes |
 
-Start with Docker Desktop. The other two build on the same
+Start with Docker Compose. The AWS variants build on the same
 [architecture and shared requirements](docs/architecture.md).
 
 ## Use case: a governed entry point for LLM traffic

@@ -19,6 +19,7 @@ faig_deployment_assistant_data/
 *.key
 *.crt
 *recovery*
+*.sql
 
 # Terraform, for the AWS variants
 .terraform/

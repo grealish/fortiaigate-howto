@@ -34,13 +34,13 @@ Dashed components only run with a supported GPU.
 
 ## What every variant must provide
 
-| Requirement | Docker Desktop | ECS (planned) | EKS (planned) |
+| Requirement | Compose and Docker Desktop | ECS (planned) | EKS (planned) |
 |---|---|---|---|
 | TLS edge and path routing | nginx container | ALB | ALB or ingress controller |
 | PostgreSQL | Container | RDS | RDS, or the bundled chart |
 | Redis, `noeviction`, append-only | Container | ElastiCache | ElastiCache, or the bundled chart |
 | `/etc/fortiaigate`, shared by api and llm-gateway | Named volume | EFS | EFS (`ReadWriteMany`) |
-| Stable deployment identity | Generated `cluster-id.pem` | You supply it | The cluster's own CA |
+| Stable deployment identity | Generated on first start | You supply it | The cluster's own CA |
 | Outbound to `fds1.fortinet.com:443` | Yes | NAT or proxy | NAT or proxy |
 
 ### Edge routing rules

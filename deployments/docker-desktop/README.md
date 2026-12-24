@@ -1,7 +1,10 @@
-# FortiAIGate on Docker Desktop
+# FortiAIGate on Docker Desktop with Fortinet's CLI
 
 Runs FortiAIGate 8.0.2 on one Windows machine, in CPU-only mode, using Fortinet's own Docker Compose
 CLI. Suitable for evaluation, not production.
+
+Just want it running? The [plain Docker Compose variant](../docker-compose/README.md) is simpler. Use
+this one to stay on Fortinet's own tooling, with its guided upgrades and backups.
 
 **Tested with:** build 0055, CLI 0.6.3, Windows 11, Docker Desktop with Engine 29.10, PowerShell 7,
 14 CPU cores and about 15 GB of RAM for Docker. Testing covered deployment and service health. It did
