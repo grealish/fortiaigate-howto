@@ -1,0 +1,31 @@
+# Fortinet release material: licensed to you, not redistributable from here.
+FAIG_*
+FC-*
+FortiAIGate-*.pdf
+deploy-docker-compose.sh
+USER-GUIDE.md
+*.tar
+*.tar.gz
+*.tgz
+*.zip
+*.lic
+
+# Generated state and secrets
+faig_deployment_assistant_data/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.crt
+*recovery*
+
+# Terraform, for the AWS variants
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfvars
+!*.tfvars.example
+
+.DS_Store
+Thumbs.db
