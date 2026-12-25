@@ -119,5 +119,6 @@ You need all three parts to restore. They contain secrets, so store them safely 
 | `required variable … is missing a value` | Finish step 2. The message names the variable |
 | `pull access denied`, or a registry lookup error | The images aren't loaded, or `FAIG_REGISTRY` and `FAIG_TAG` don't match `docker image ls` |
 | `ports are not available` or `address already in use` | Set another `HTTPS_PORT` |
+| `service "init" didn't complete successfully` | Read `docker compose logs init`. Likely causes are a full Docker disk (`docker system df`) or an invalid `TLS_EXTRA_SAN`. Fix it and run `docker compose up -d` again |
 | `api-ready` exited with code 1 | Read `docker compose logs api`, fix the cause and run `docker compose up -d` again |
 | `Failed to create default configuration` in the API log | Seen on Fortinet's own deployment as well, before setup. The API still starts |

@@ -32,7 +32,7 @@ services:
     user: "0"
     network_mode: none
     environment:
-      SAN: DNS:localhost,IP:127.0.0.1${TLS_EXTRA_SAN:-}
+      EXTRA_NAMES: ${TLS_EXTRA_SAN:-}
     volumes:
       - identity:/identity
       - certs:/certs
@@ -40,6 +40,7 @@ services:
     command:
       - |
         umask 077
+        trap 'echo "init failed, see the error above. If it mentions space, run: docker system df" >&2' ERR
         if [ ! -s /identity/ca.crt ]; then
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
             -keyout /dev/null -out /identity/new.crt -days 36500 -subj /CN=fortiaigate-node-identity
@@ -49,9 +50,20 @@ services:
         chmod 755 /identity
         chmod 644 /identity/ca.crt /identity/namespace
         if [ ! -s /certs/tls.crt ]; then
+          san=DNS:localhost,IP:127.0.0.1
+          for name in $${EXTRA_NAMES//,/ }; do
+            name=$${name#DNS:}
+            name=$${name#IP:}
+            if [[ $$name =~ ^[0-9.]+$$ || $$name == *:* ]]; then
+              san=$$san,IP:$$name
+            else
+              san=$$san,DNS:$$name
+            fi
+          done
+          echo "Creating a TLS certificate for $$san"
           openssl req -x509 -newkey ec -pkeyopt ec_paramgen_curve:P-256 -nodes \
             -keyout /certs/tls.key -out /certs/new.crt -days 730 -subj /CN=fortiaigate \
-            -addext "subjectAltName=$$SAN"
+            -addext "subjectAltName=$$san"
           mv /certs/new.crt /certs/tls.crt
         fi
 
